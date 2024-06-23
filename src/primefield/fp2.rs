@@ -257,7 +257,9 @@ impl PrimeField for GoldilocksExt2 {
     ///
     /// This is the number of leading zero bits in the little-endian bit representation of
     /// `modulus - 1`.
-    const S: u32 = 32;
+    ///
+    /// In this case, S should derive from (p^2 - 1) that `t` is odd with `2^s * t = (p^2 - 1)`.
+    const S: u32 = 33;
 
     /// Inverse of $2$ in the field.
     const TWO_INV: Self = GoldilocksExt2([Goldilocks::TWO_INV, Goldilocks::ZERO]);
@@ -271,24 +273,29 @@ impl PrimeField for GoldilocksExt2 {
     /// derive `Self::ROOT_OF_UNITY`.
     ///
     /// [SageMath]: https://www.sagemath.org/
-    const MULTIPLICATIVE_GENERATOR: Self =
-        GoldilocksExt2([Goldilocks::MULTIPLICATIVE_GENERATOR, Goldilocks::ZERO]);
+    const MULTIPLICATIVE_GENERATOR: Self = GoldilocksExt2([
+        Goldilocks(18081566051660590251),
+        Goldilocks(16121475356294670766),
+    ]);
 
     /// The `2^s` root of unity.
     ///
     /// It can be calculated by exponentiating `Self::MULTIPLICATIVE_GENERATOR` by `t`,
     /// where `t = (modulus - 1) >> Self::S`.
-    const ROOT_OF_UNITY: Self = GoldilocksExt2([Goldilocks::ROOT_OF_UNITY, Goldilocks::ZERO]);
+    const ROOT_OF_UNITY: Self = GoldilocksExt2([Goldilocks::ZERO, Goldilocks(0xd95051a31cf4a6ef)]);
 
     /// Inverse of [`Self::ROOT_OF_UNITY`].
     const ROOT_OF_UNITY_INV: Self =
-        GoldilocksExt2([Goldilocks::ROOT_OF_UNITY_INV, Goldilocks::ZERO]);
+        GoldilocksExt2([Goldilocks::ZERO, Goldilocks(0x98999633c41a86eb)]);
 
     /// Generator of the `t-order` multiplicative subgroup.
     ///
     /// It can be calculated by exponentiating [`Self::MULTIPLICATIVE_GENERATOR`] by `2^s`,
     /// where `s` is [`Self::S`].
-    const DELTA: Self = GoldilocksExt2([Goldilocks::DELTA, Goldilocks::ZERO]);
+    const DELTA: Self = GoldilocksExt2([
+        Goldilocks(0xc4dd55b1bebe3c96),
+        Goldilocks(0x4baf055df7ccb9da),
+    ]);
 
     /// Attempts to convert a byte representation of a field element into an element of
     /// this prime field, failing if the input is not canonical (is not smaller than the
